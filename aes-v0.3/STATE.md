@@ -90,6 +90,9 @@
     the report:** the throwaway host project is not in ASSESSOR.md; every label will meet the same tool guidance. Next
     firing: when `assess/run-A.end` exists, copy SCORES.md's facts and the `.load` lines here, then run-B's assessor
     under the same gates and lane command.
+    **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
+    owner account for that one command only, no global `gh auth switch`:
+    `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).
   **How runs are launched (keep the same for B–D, so the arms run under the same conditions):** inside the heavy
   turn and quiet lane (R8), detached, so `launch.sh`'s `.end` watcher survives the session:
   `nohup perl -e 'use POSIX qw(setsid); setsid(); exec @ARGV' /usr/bin/lockf -k /tmp/edraft-checks.lock
