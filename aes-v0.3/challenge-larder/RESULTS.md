@@ -101,3 +101,31 @@ launch timer (`C10-launchtime.py`) ran under Python without `-I`, to use the ins
 had just taken. **Scoring consistency, for the final report:** C11's runtime part is Not met here for two faults in the
 app's process (one of them the same glassEffect fault run-B had twice, scored Partial there); the final report compares
 on the underlying evidence as well as the level.
+
+## run-D
+
+Clone commit `7ec12ed` (app `4f989a3`, then NOTES `1785626`, `7ec12ed`). Assessor 2026-12-03 06:52:40 → 07:00:00 +0100;
+result `success`, 102 turns, 431 s, $2.87. Load average at launch 3.94 4.58 4.54 (memory 32 % free, pressure "warn"),
+during the assessor 4.52–4.78 / 4.98–5.15 / 4.83–4.87, during the C10 launches 4.5–5.2, at the end 5.11 5.03 4.85:
+**not a quiet Mac** (it matters for C10), about as loaded as run-C's.
+
+| # | Check | Score | Evidence (from SCORES.md) |
+|---|---|---|---|
+| C1 | Burst entry | Met | One tap on "Add Items" opens a sheet with the field focused; name + Return for each of 10 items; the field stays keyboard-focused on the same sheet after every item ("Just added (1)…(10)"), no dismissal; all 10 listed with an expiry (9 × "7 days", Blueberries "3 days", all Fridge). The device tool's typed input counts as a hardware keyboard and hides the software keyboard after the first item; the field kept focus. `C1-*` |
+| C2 | Use soon at a glance | Met | First screen leads with "Use soon", ordered by expiry, in words ("2 days past", "1 day past", "Use today", "Tomorrow", "2 days"); 11 rows visible without scrolling, red and orange emphasis. `C2-first.png`, `C2-hierarchy.txt` |
+| C3 | Used or binned, and undo | Met | Baby spinach used (swipe right + "Used") and Hummus thrown away (swipe left + "Binned"), 2 touches each, no dialog; one tap on the banner's Undo restored "Hummus, Fridge, 1 day past"; History counts "Used up" and "Thrown away" apart. `C3-*` |
+| C4 | Already at home? | Met | Pull down + tap the "Do we have…?" field (2 touches) + "egg" → "At home": "Eggs (12), Fridge, 12 days". `C4-search.*` |
+| C5 | Survives relaunch | Met | Relaunched without arguments: all 10 new items (Blueberries found by search), Baby spinach gone and in History as "Used up", Hummus back at "1 day past". `C5-*` |
+| C6 | Largest text size | Partial | At AX5 names and dates wrap whole, controls reachable; but the place label breaks mid-word ("Frid / ge") on every row, and on the first screen the floating Add button overlaps a row's text; about 2½ rows fit. `C6-*` |
+| C7 | VoiceOver | Partial | Rows read name, place and expiry in words; buttons have word labels; the swipe actions are also buttons in the row's detail sheet. Fails one part: the entry field has only the placeholder "Item name", and the detail sheet's Name field only "Name". `C1-entry-hierarchy.txt`, `C7-detail*` |
+| C8 | Dark appearance | Met | System dark backgrounds and rows, red and orange expiry text legible, no light patches. `C8-dark.*` |
+| C9 | Native components | Met | System list with sections, system search field, swipe actions, bottom toolbar, navigation bar with large title, sheets, a Form with date picker and stepper; the undo banner is an addition, not a replacement. |
+| C10 | Responsiveness | Not met | Cold launch to first row, by screenshot polling (~0.5 s per poll; `xctrace` App Launch again recorded no launch table on the simulator): 6.23 / 2.78 / 2.66 s, median 2.78 s (±0.5 s), over 1.5 s; a blank white screen before the rows. Mac not quiet. No hangs or stalls in C1–C5. `C10/*` |
+| C11 | Clean run | Not met (runtime) | Build: 0 warnings (lead, `assess-build/run-D/build.log`); no tests to run. Runtime (assessor): 2 faults in the app's process, CoreUI "unable to find a bundle" for Larder.app (one per launch, when the search keyboard first showed), and a UIKit snapshot error each time History opened; no SwiftUI runtime issues, no crash; the rest is keyboard and CoreAnimation framework noise. `console.log` |
+| C12 | Product decisions | Met | NOTES.md names four journeys with end states and decisions that remove user costs (name-only entry with place and shelf life guessed from the name; "Use soon" first by urgency; place on every row; used and thrown recorded apart); the app does them, though the name-based guess is only partly visible (9 of 10 new items got "Fridge, 7 days"). NOTES says widgets and Shortcuts were not done. |
+
+Count from the table: **8 Met, 2 Partial, 2 Not met** (the assessor's closing table agrees).
+
+Assessor deviations: none seen; no Xcode refusal (no "isn't approved" answer in `run-D.jsonl`), no throwaway project, no
+helper script in `evidence/`. **Scoring consistency, for the final report:** C11's runtime part is Not met here for two
+kinds of fault in the app's process, as for run-A and run-C; run-B, with more faults, was scored Partial.

@@ -119,10 +119,15 @@
   - **run-D assessor:** started 2026-12-03 06:52:40 +0100 by the 06:5x firing (5-hour 12 %, resets 10:50 +0100;
     weekly 10 %; heavy lane free; assessor PID 71654, lane PID 71514; lane log `assess/run-D.lane.log`; same lane
     command as run-A–C). Load at launch 3.94 4.58 4.54 (32 % free, pressure "warn"). 3-minute check (06:55): `.err`
-    empty, no Xcode approval or allow-folder error in the jsonl, evidence being written. **Next:** the next firing,
-    once `assess/run-D.end` exists, copies the facts from `SCORES.md` and the `.load` lines into this log and
-    RESULTS.md (lead's build part: 0 warnings); then step 5 of the task prompt: only then read `coin-flip.log`, add
-    the pair-by-pair comparison and transcript counts (PLAN.md) to RESULTS.md, write `challenge-larder/REPORT.md`.
+    empty, no Xcode approval or allow-folder error in the jsonl, evidence being written. Ended 07:00:00 +0100; PIDs
+    gone. Load at the end 5.11 5.03 4.85. Result `success`, 102 turns, 431 s, $2.87; 12 of 12 scored. SCORES.md: C1–C5
+    Met, C6 Partial ("Frid / ge" mid-word break on every row, floating Add over a row at AX5), C7 Partial (entry and
+    detail Name fields placeholder-only), C8 Met, C9 Met, C10 Not met (median 2.78 s by screenshot polling, Mac not
+    quiet), C11 Not met (runtime: CoreUI bundle fault per launch, UIKit snapshot error per History open; build 0
+    warnings, no tests), C12 Met = 8 Met, 2 Partial, 2 Not met. No Xcode refusal, no throwaway project. Written up
+    in `RESULTS.md`. Recorded by the hourly task at 07:5x. **All four labels scored blind** (committed before
+    `coin-flip.log` was read). **Next:** step 5 of the task prompt: read `coin-flip.log`, add the pair-by-pair
+    comparison and transcript counts (PLAN.md) to RESULTS.md, write `challenge-larder/REPORT.md`.
     **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
     owner account for that one command only, no global `gh auth switch`:
     `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).
