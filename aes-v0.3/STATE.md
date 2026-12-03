@@ -126,8 +126,11 @@
     quiet), C11 Not met (runtime: CoreUI bundle fault per launch, UIKit snapshot error per History open; build 0
     warnings, no tests), C12 Met = 8 Met, 2 Partial, 2 Not met. No Xcode refusal, no throwaway project. Written up
     in `RESULTS.md`. Recorded by the hourly task at 07:5x. **All four labels scored blind** (committed before
-    `coin-flip.log` was read). **Next:** step 5 of the task prompt: read `coin-flip.log`, add the pair-by-pair
-    comparison and transcript counts (PLAN.md) to RESULTS.md, write `challenge-larder/REPORT.md`.
+    `coin-flip.log` was read). **Unblinded at 07:5x** (pair 1: run-A `v03`, run-B `control`; pair 2: run-C
+    `control`, run-D `v03`); pair-by-pair comparison and transcript counts added to RESULTS.md (counted by script from
+    the participants' stream-json; transcripts not published); final report `challenge-larder/REPORT.md`: neither
+    pair shows an arm difference; the lock deadlock hit both `v03` runs (waits of ~8.5 and ~23 min) and neither
+    `control` run.
     **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
     owner account for that one command only, no global `gh auth switch`:
     `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).

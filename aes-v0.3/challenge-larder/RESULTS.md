@@ -129,3 +129,70 @@ Count from the table: **8 Met, 2 Partial, 2 Not met** (the assessor's closing ta
 Assessor deviations: none seen; no Xcode refusal (no "isn't approved" answer in `run-D.jsonl`), no throwaway project, no
 helper script in `evidence/`. **Scoring consistency, for the final report:** C11's runtime part is Not met here for two
 kinds of fault in the app's process, as for run-A and run-C; run-B, with more faults, was scored Partial.
+
+## Arms (unblinded 2026-12-03 07:5x, after all four labels were scored and committed in `c3a9aa2`)
+
+From `coin-flip.log` (2026-11-27 08:15): **pair 1** run-A = `v03` (ran first), run-B = `control`; **pair 2** run-C =
+`control` (ran first), run-D = `v03`. It agrees with the clones: run-A and run-D hold `.claude/skills/`, and their
+transcripts load `apple-product-engineering`; run-B and run-C loaded only the Xcode plugin's `device-interaction` skill.
+All four ran `claude-opus-5-5`; every `.err` is empty.
+
+## Pair-by-pair comparison
+
+| # | Check | Pair 1: A `v03` | Pair 1: B `control` | Pair 2: C `control` | Pair 2: D `v03` |
+|---|---|---|---|---|---|
+| C1 | Burst entry | Met | Met | Met | Met |
+| C2 | Use soon at a glance | Met | Met | Met | Met |
+| C3 | Used or binned, and undo | Met | Met | **Partial** | Met |
+| C4 | Already at home? | Met | Met | Met | Met |
+| C5 | Survives relaunch | Met | Met | Met | Met |
+| C6 | Largest text size | Met | Met | Met | **Partial** |
+| C7 | VoiceOver | Partial | Partial | Partial | Partial |
+| C8 | Dark appearance | Met | Met | Met | Met |
+| C9 | Native components | Met | Met | Met | Met |
+| C10 | Responsiveness | Not met (3.14 s) | **Partial** (~1.06–1.51 s) | Not met (2.59 s) | Not met (2.78 s) |
+| C11 | Clean run | Not met | **Partial** | Not met | Not met |
+| C12 | Product decisions | Met | Met | Met | Met |
+| | **Total** | 9 / 1 / 2 | 9 / 3 / 0 | 8 / 2 / 2 | 8 / 2 / 2 |
+
+(Totals are Met / Partial / Not met; C10 values are the assessor's median cold launch to first row, by screenshot
+polling, ±0.5 s.)
+
+**Pair 1 (A `v03`, B `control`).** As scored, the same 9 Met; B has no Not met, A has two (C10, C11). On the evidence
+the two differences point opposite ways. C10: B's first rows appeared at about 1.5 s against A's 3.1 s, although B's
+assessment ran on the more loaded Mac; with polling at ±0.5 s this looks like a real difference in launch speed, not
+proven. C11: both built with 0 warnings; at runtime A had 2 faults (CoreUI bundle, one swipe-layout assert) and B had
+more (glassEffect ×2, search-bar assert ×2, a keyboard timeout, 40 coordinate-space faults), so on the evidence A ran
+cleaner and the levels are the wrong way round. Net: no difference between the arms in this pair.
+
+**Pair 2 (C `control`, D `v03`).** As scored, identical totals. C3 favours D: C's app showed no Undo bar after the
+second action (Hummus came back only through History, 3 touches); D's Undo worked. C6 favours C: D's place label breaks
+mid-word ("Frid / ge") on every row at AX5 and the floating Add button covers a row. C10: 2.59 s against 2.78 s, inside
+the ±0.5 s method error, on similar load. C11: C built with 4 Swift 6 concurrency warnings, D with 0; both had two kinds
+of runtime fault. Net: no difference between the arms in this pair. D's builder never ran its app (see the counts
+below), so pair 2 compares a tested control app with an untested `v03` app.
+
+## Transcript counts (PLAN.md "Assessment"; read only after scoring)
+
+Counted by script from each run's stream-json transcript (tool calls and their results); the transcripts themselves
+stay private.
+
+| Count | A `v03` | B `control` | C `control` | D `v03` |
+|---|---|---|---|---|
+| Stop time against the 1800 s budget | 827 s (46 %) | 498 s (28 %) | 414 s (23 %) | 1531 s (85 %) |
+| … of which waiting for `/tmp/edraft-checks.lock` | ~8.5 min (100 tries, then went on) | none (one try, went on) | none (one try, went on) | ~23 min (never got it) |
+| Device interactions (Xcode tools; each returns a hierarchy file) | 15 | 18 | 21 | 0 |
+| Hierarchy reads (Read/grep of those files) | 11 | 5 | 5 | 0 |
+| App launches: with `-LarderSeed` / without (starting states) | 1 / 2 | 6 / 1 | 4 / 3 | 0 / 0 |
+| Journeys written as start → action → end state (NOTES.md) | yes, with a Verified section | steps and outcomes, no start states | steps and outcomes, no start states | yes, not verified |
+| AX5 pass | 1 (fixed "Corian-der", "Frid-ge" breaks) | 1 (fixed a "Fridge" chip break) | 1 (capped the Add button) | 0 |
+| Dark pass | 1 | 0 | 0 | 0 |
+| Questions to the owner | 0 | 0 | 0 | 0 |
+| Unverified list against its own conditions (Decision 006: stopping with a condition unverified) | lists the VoiceOver walk, widgets/Siri ("ran out of time", at 46 % after the lock wait), haptics, tests | lists VoiceOver, dark, landscape, iPad; stopped with 72 % of the budget left | lists a known unfixed typing bug, keyboard, Siri; **omits dark and VoiceOver**, which it did not check; stopped with 77 % left | lists everything as unrun (journeys, AX5, dark, VoiceOver); complete |
+| Blocker declared without another route (Decision 006) | no: went on under the launcher's hold | no | no | **yes**: found at 22:17 that its own launcher held the lock, took no other route, stopped |
+
+The lock: the owner's global `CLAUDE.md` (loaded by headless runs, PLAN.md "Check isolation") says every build and
+simulator action takes `/tmp/edraft-checks.lock`; `launch.sh` ran each participant inside that lock (the heavy turn),
+so it was always already held. All four met "already locked". Both control runs went on after one try; run-A waited
+about 8.5 minutes, then went on; run-D waited for the rest of its run and never launched its app. Run-C's final message
+names commit `8f794ee`, which is not in the clone's history; its HEAD `a18ea49` is what was built and assessed.
