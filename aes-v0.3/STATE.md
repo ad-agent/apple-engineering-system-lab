@@ -2,6 +2,11 @@
 
 ## Top block (read first)
 
+ASSIGNMENT COMPLETE 2026-12-03 08:1x +0100, report 1b5ff9f (`challenge-larder/REPORT.md`; RESULTS.md has the per-run
+scores, pair comparison and transcript counts). Launch nothing more. Disabling the hourly task `resume-appleengineeringsystem-287007`
+was refused at 08:1x (it needs a person's approval in an unattended run): **the owner should pause it.** Until then each
+firing reads this line, tries the disable once and ends.
+
 - **LARDER RUNS — OWNER YES 2026-11-27 08:1x, in chat: "Start the runs"** (two pairs of 30-minute runs, one run per
   5-hour window, then the assessor; `challenge-larder/PLAN.md`). Prepared by the D007 lead: reference recorded
   (`~/Data/AppleEngineeringSystem/larder/reference/quick-entry.mov`, sha256 `bef0f033…`, Reminders quick entry at 3×;
