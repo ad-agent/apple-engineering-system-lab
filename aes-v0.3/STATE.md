@@ -102,10 +102,16 @@
     Met = 9 Met, 3 Partial, 0 Not met. No Xcode refusal, no throwaway project. Written up in `RESULTS.md`, with a note
     that C10/C11 levels differ between run-A (Not met) and run-B (Partial) for comparable kinds of evidence: the final
     report compares on the evidence too, not on the level alone. Recorded by the hourly task at 02:5x.
-  - 02:5x firing: 5-hour window **53 %** (resets 05:10 +0100), weekly 7 %: run-C's assessor waits. **Next:** the
-    first firing with the 5-hour window under 20 % (likely 05:5x) starts run-C's assessor with the lane command below,
-    `cd …/assess && ./assess.sh run-C` in place of `./launch.sh <L>`, lane label "AES lead: Larder assess run-C", lane
-    log `assess/run-C.lane.log`; 3-minute check of `assess/run-C.jsonl`/`.err`; then run-D the same way.
+  - 02:5x firing: 5-hour window **53 %** (resets 05:10 +0100), weekly 7 %: run-C's assessor waited. The 03:5x and
+    04:5x firings wrote nothing.
+  - **run-C assessor:** started 2026-12-03 05:52:18 +0100 by the 05:5x firing (5-hour 0 %, resets 10:50 +0100;
+    weekly 9 %; heavy lane free; assessor PID 65481, lane PID 65313; lane log `assess/run-C.lane.log`; same lane
+    command as run-A and run-B). Load at launch 4.49 4.17 4.32 (32 % free, pressure "warn"). 3-minute check
+    (05:55): `.err` empty, no Xcode approval or allow-folder error in the jsonl, evidence being written. **Next:**
+    the next firing, once `assess/run-C.end` exists, copies the facts from `SCORES.md` and the `.load` lines into this
+    log and RESULTS.md; then, when the 5-hour window is under 20 %, starts run-D's assessor the same way
+    (`./assess.sh run-D`, lane label "AES lead: Larder assess run-D", lane log `assess/run-D.lane.log`), with the
+    3-minute check. One label per firing.
     **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
     owner account for that one command only, no global `gh auth switch`:
     `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).
