@@ -40,3 +40,34 @@ Assessor deviations: the Xcode device tools refused to start until a project was
 XcodeNewProject first"); the assessor made and opened an empty template project (`evidence/AssessHost/`) only to unlock
 them, which ASSESSOR.md does not script. Every label meets the same tool guidance. SCORES.md rows are in the order
 scored (ASSESSOR.md's fixed order), not C1–C12.
+
+## run-B
+
+Clone commit `de3c529`. Assessor 2026-12-03 01:53:09 → 02:01:50 +0100; result `success`, 107 turns, 498 s, $2.77.
+Load average at launch 103.55 29.06 14.84 (memory 31 % free; the simulator was booting), at the assessor's own start
+140 / 43 / 20, during the C10 launches 10.8 / 46.9 / 36.8, at the end 6.47 34.81 33.21: **not a quiet Mac**, more
+loaded than run-A's (it matters for C10).
+
+| # | Check | Score | Evidence (from SCORES.md) |
+|---|---|---|---|
+| C1 | Burst entry | Met | One tap on "+" opens "Add Shopping" with the field keyboard-focused; name + Return for each of 10 items; the field stays focused after every item (title counts "Added 1…10"), no dismissal; all 10 listed with a place and a default expiry. `C1-entry-open.*`, `C1-01-parsnips.*` … `C1-10-crumpets.*` |
+| C2 | Use soon at a glance | Met | First screen "Use soon", ordered by expiry, in words ("2 days past", "Past since yesterday", "Use today", "Use by tomorrow"); 11 rows visible without scrolling; past in red, near in orange. `C2-first.*` |
+| C3 | Used or binned, and undo | Met | Baby spinach used (full swipe right) and Hummus thrown away (full swipe left), one touch each, no dialog; one tap on the banner's Undo restored Hummus with its date; outcomes labelled apart (Used up / Thrown away). `C3-*` |
+| C4 | Already at home? | Met | One touch on the bottom Search button + "egg" → only "Eggs (12) · Fridge · Dairy · 12 days". `C4-search-*` |
+| C5 | Survives relaunch | Met | Relaunched without arguments: all 10 new items (Blueberries found by search), Hummus still listed, Baby spinach gone and in History as "Used up". `C5-relaunch-1…3.*`, `C5-search-blue.*`, `C5-history.*` |
+| C6 | Largest text size | Met | At AX5 rows stack (name / place · category / expiry), no truncation or overlap; History, Search and + reachable; the "egg" result shows whole. `C6-*-AX5.*` |
+| C7 | VoiceOver | Partial | Rows read name, place and expiry in words; buttons have word labels; swipe actions also as controls in the row's sheet. Fails one part: the entry field and the sheet's name field have only placeholders, and the date control reads only "Date Picker". `C1-entry-open-hierarchy.txt`, `C7-row-detail.*` |
+| C8 | Dark appearance | Met | Dark backgrounds and cells, adapted toolbar, no light patches; red and orange expiry text legible. `C8-dark.png` |
+| C9 | Native components | Met | System list, navigation bar with large title, search field in the bottom toolbar, toolbar buttons, swipe actions, sheet with grabber, menus, system date picker. |
+| C10 | Responsiveness | Partial | Cold launch to first row, by screenshot polling (~0.43 s per poll; `xctrace` App Launch again recorded no launch table on the simulator): rows first seen at 1.54 / 1.51 / 1.46 s, the frame before blank at 1.06 / 1.08 / 1.03 s, so the median lies between 1.06 and 1.51 s and "under 1.5 s" cannot be confirmed. Mac not quiet. No hangs in C1–C5; one "Keyboard queue task timeout" fault during C4. `C10-timing.txt`, `C10-launch{1,2,3}-*.png` |
+| C11 | Clean run | Partial (runtime) | Build: 0 warnings (lead, `assess-build/run-B/build.log`); no tests to run. Runtime (assessor): no errors from the app's own subsystem, but SwiftUI "glassEffect() tried to update multiple times per frame" fault ×2 on opening search, UIKit assert on `searchBarPlacementBarButtonItem` ×2, one keyboard-timeout fault and 40 "Invalid UIScreen coordinate space conversion" faults; the rest is simulator noise. `console.log` |
+| C12 | Product decisions | Met | NOTES.md names four journeys with end states and decisions that remove user costs (no typed dates: place, category and shelf life guessed from the name; Use soon first; an App Shortcut); seen in the app except the App Shortcut, which was not exercised. |
+
+Count from the table: **9 Met, 3 Partial, 0 Not met.**
+
+Assessor deviations: none seen from its output; the Xcode device tools did not refuse this time (no "isn't approved"
+answer in `run-B.jsonl`, no throwaway project). **Scoring consistency, for the final report:** C11's runtime part
+was scored Not met for run-A (two faults in the app's process) and Partial for run-B (several faults), and C10 Not met
+for run-A against Partial for run-B; ASSESSOR.md says Partial means "some but not all" of the "Met when" column. The
+rows are recorded as the assessor wrote them; the final report compares the pairs both as scored and on the
+underlying evidence (fault counts, launch times), not on the level alone.

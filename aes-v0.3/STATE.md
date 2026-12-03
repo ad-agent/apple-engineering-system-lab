@@ -92,12 +92,20 @@
     XcodeOpenWorkspace or XcodeNewProject first"; the assessor made and opened a throwaway project
     `assess/run-A/evidence/AssessHost`, and the device tools then answered. No owner approval or allow-folder error.
     **Deviation for the report:** the throwaway host project is not in ASSESSOR.md. Recorded by the hourly task at 01:5x.
-  - **run-B assessor IN FLIGHT:** started 2026-12-03 01:53:09 +0100 by the hourly task (5-hour 15 %, weekly 2 %; heavy
-    lane free; load at launch 103.55 29.06 14.84 during the simulator boot, 31 % free; PID 22450; lane log
-    `assess/run-B.lane.log`, keep-awake on the PID). 3-minute check (01:56): 57 tool calls, no tool errors, device
-    tools answering, no Xcode approval or allow-folder error. Next firing: when `assess/run-B.end` exists, copy
-    SCORES.md's facts and the `.load` lines here and into RESULTS.md, then run-C's assessor under the same gates and
-    lane command (lane label "AES lead: Larder assess <L>").
+  - **run-B assessor:** 2026-12-03 01:53:09 → 02:01:50 +0100 (started by the hourly task: 5-hour 15 %, weekly 2 %;
+    heavy lane free; PID 22450, gone; lane log `assess/run-B.lane.log`). Load at launch 103.55 29.06 14.84 during
+    the simulator boot (31 % free), at the assessor's start 140/43/20, at the end 6.47 34.81 33.21. Result `success`,
+    107 turns, 498 s, $2.77; 12 of 12 scored. SCORES.md: C1–C6 Met, C7 Partial (entry and name fields
+    placeholder-only, date control "Date Picker"), C8 Met, C9 Met, C10 Partial (first rows at 1.46–1.54 s, blank
+    frame at 1.03–1.08 s; under 1.5 s not confirmed; Mac not quiet), C11 runtime Partial (glassEffect fault ×2,
+    search-bar UIKit assert ×2, keyboard-timeout fault, 40 coordinate-space faults; build 0 warnings, no tests), C12
+    Met = 9 Met, 3 Partial, 0 Not met. No Xcode refusal, no throwaway project. Written up in `RESULTS.md`, with a note
+    that C10/C11 levels differ between run-A (Not met) and run-B (Partial) for comparable kinds of evidence: the final
+    report compares on the evidence too, not on the level alone. Recorded by the hourly task at 02:5x.
+  - 02:5x firing: 5-hour window **53 %** (resets 05:10 +0100), weekly 7 %: run-C's assessor waits. **Next:** the
+    first firing with the 5-hour window under 20 % (likely 05:5x) starts run-C's assessor with the lane command below,
+    `cd …/assess && ./assess.sh run-C` in place of `./launch.sh <L>`, lane label "AES lead: Larder assess run-C", lane
+    log `assess/run-C.lane.log`; 3-minute check of `assess/run-C.jsonl`/`.err`; then run-D the same way.
     **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
     owner account for that one command only, no global `gh auth switch`:
     `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).
