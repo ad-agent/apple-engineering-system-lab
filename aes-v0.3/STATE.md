@@ -81,15 +81,23 @@
     assessor run (`sudo xcrun mcp-server allow-folder --for-24-hours ~/Scratch/AppleEngineeringSystem/2026-11-27-larder-run`).
     The 11-28 16:5x–23:5x firings ended as failed sessions and wrote nothing; no firing ran from 11-29 until 12-03
     01:4x (cause not known here).
-  - **run-A assessor IN FLIGHT:** started 2026-12-03 01:42:46 +0100 by the hourly task (weekly reset: 5-hour 1 %,
-    weekly 0 %; load 6.25 5.49 6.08, memory pressure level 2 "warn", 35 % free; heavy lane free; PID 15943; lane log
-    `assess/run-A.lane.log`, keep-awake on the PID). 3-minute check: Xcode's device tool first answered "This agent
-    isn't approved to use Xcode's tools yet. Call XcodeOpenWorkspace or XcodeNewProject first"; the assessor followed
-    that guidance on its own (made and opened a throwaway project `assess/run-A/evidence/AssessHost`), and the device
-    tools then answered normally. No owner approval or allow-folder error, so the run was not stopped. **Deviation for
-    the report:** the throwaway host project is not in ASSESSOR.md; every label will meet the same tool guidance. Next
-    firing: when `assess/run-A.end` exists, copy SCORES.md's facts and the `.load` lines here, then run-B's assessor
-    under the same gates and lane command.
+  - **run-A assessor:** 2026-12-03 01:42:46 → 01:50:27 +0100 (started by the hourly task at the weekly reset: 5-hour
+    1 %, weekly 0 %; heavy lane free; PID 15943, gone; lane log `assess/run-A.lane.log`). Load at launch 6.25 5.49
+    6.08 (35 % free, pressure "warn"), at the end 4.43 6.43 6.77. Result `success`, 101 turns, 442 s, $2.91; 12 of 12
+    scored. SCORES.md: C1–C6 Met, C7 Partial (entry field placeholder-only), C8 Met, C9 Met, C10 Not met (cold-launch
+    median 3.14 s by screenshot polling, Mac not quiet), C11 runtime Not met (one CoreUI fault, one UIKit swipe-layout
+    assert; build part 0 warnings, no tests), C12 Met = 9 Met, 1 Partial, 2 Not met (the assessor's closing summary
+    says 8/1/3, not matching its own rows; the rows are the record). Written up in `challenge-larder/RESULTS.md`.
+    3-minute check: Xcode's device tool first answered "This agent isn't approved to use Xcode's tools yet. Call
+    XcodeOpenWorkspace or XcodeNewProject first"; the assessor made and opened a throwaway project
+    `assess/run-A/evidence/AssessHost`, and the device tools then answered. No owner approval or allow-folder error.
+    **Deviation for the report:** the throwaway host project is not in ASSESSOR.md. Recorded by the hourly task at 01:5x.
+  - **run-B assessor IN FLIGHT:** started 2026-12-03 01:53:09 +0100 by the hourly task (5-hour 15 %, weekly 2 %; heavy
+    lane free; load at launch 103.55 29.06 14.84 during the simulator boot, 31 % free; PID 22450; lane log
+    `assess/run-B.lane.log`, keep-awake on the PID). 3-minute check (01:56): 57 tool calls, no tool errors, device
+    tools answering, no Xcode approval or allow-folder error. Next firing: when `assess/run-B.end` exists, copy
+    SCORES.md's facts and the `.load` lines here and into RESULTS.md, then run-C's assessor under the same gates and
+    lane command (lane label "AES lead: Larder assess <L>").
     **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
     owner account for that one command only, no global `gh auth switch`:
     `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).
