@@ -79,6 +79,17 @@
     weekly 100 %, 5-hour 4 %; gate b, same handling. The hourly task itself is the resume (no
     other task made). The owner's Xcode allow-folder lapses ~13:55 today, before the reset: renew it before the first
     assessor run (`sudo xcrun mcp-server allow-folder --for-24-hours ~/Scratch/AppleEngineeringSystem/2026-11-27-larder-run`).
+    The 11-28 16:5x–23:5x firings ended as failed sessions and wrote nothing; no firing ran from 11-29 until 12-03
+    01:4x (cause not known here).
+  - **run-A assessor IN FLIGHT:** started 2026-12-03 01:42:46 +0100 by the hourly task (weekly reset: 5-hour 1 %,
+    weekly 0 %; load 6.25 5.49 6.08, memory pressure level 2 "warn", 35 % free; heavy lane free; PID 15943; lane log
+    `assess/run-A.lane.log`, keep-awake on the PID). 3-minute check: Xcode's device tool first answered "This agent
+    isn't approved to use Xcode's tools yet. Call XcodeOpenWorkspace or XcodeNewProject first"; the assessor followed
+    that guidance on its own (made and opened a throwaway project `assess/run-A/evidence/AssessHost`), and the device
+    tools then answered normally. No owner approval or allow-folder error, so the run was not stopped. **Deviation for
+    the report:** the throwaway host project is not in ASSESSOR.md; every label will meet the same tool guidance. Next
+    firing: when `assess/run-A.end` exists, copy SCORES.md's facts and the `.load` lines here, then run-B's assessor
+    under the same gates and lane command.
   **How runs are launched (keep the same for B–D, so the arms run under the same conditions):** inside the heavy
   turn and quiet lane (R8), detached, so `launch.sh`'s `.end` watcher survives the session:
   `nohup perl -e 'use POSIX qw(setsid); setsid(); exec @ARGV' /usr/bin/lockf -k /tmp/edraft-checks.lock
