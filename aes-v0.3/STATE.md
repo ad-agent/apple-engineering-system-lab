@@ -106,12 +106,23 @@
     04:5x firings wrote nothing.
   - **run-C assessor:** started 2026-12-03 05:52:18 +0100 by the 05:5x firing (5-hour 0 %, resets 10:50 +0100;
     weekly 9 %; heavy lane free; assessor PID 65481, lane PID 65313; lane log `assess/run-C.lane.log`; same lane
-    command as run-A and run-B). Load at launch 4.49 4.17 4.32 (32 % free, pressure "warn"). 3-minute check
-    (05:55): `.err` empty, no Xcode approval or allow-folder error in the jsonl, evidence being written. **Next:**
-    the next firing, once `assess/run-C.end` exists, copies the facts from `SCORES.md` and the `.load` lines into this
-    log and RESULTS.md; then, when the 5-hour window is under 20 %, starts run-D's assessor the same way
-    (`./assess.sh run-D`, lane label "AES lead: Larder assess run-D", lane log `assess/run-D.lane.log`), with the
-    3-minute check. One label per firing.
+    command as run-A and run-B). Load at launch 4.49 4.17 4.32 (32 % free, pressure "warn"), at the end 5.05 5.43
+    4.94. 3-minute check (05:55): `.err` empty, no Xcode approval or allow-folder error. Ended 06:00:58 +0100; PIDs
+    gone. Result `success`, 114 turns, 500 s, $3.48; 12 of 12 scored. SCORES.md: C1 Met, C2 Met, C3 Partial (no Undo
+    bar after the Hummus action; back only through History, 3 touches), C4–C6 Met, C7 Partial (entry field
+    placeholder-only; History "Put back" and entry swipe-to-remove have no other way in), C8 Met, C9 Met, C10 Not met
+    (median 2.59 s by screenshot polling, Mac not quiet), C11 Not met (runtime: glassEffect fault ×1, CoreUI bundle
+    fault ×1; build: 4 Swift 6 concurrency warnings in `Intents.swift`, no tests), C12 Met = 8 Met, 2 Partial, 2 Not
+    met. No Xcode refusal, no throwaway project; its launch timer ran Python without `-I` (its own screenshots only).
+    Written up in `RESULTS.md`, with a scoring-consistency note (C11 runtime Not met here for one glassEffect fault
+    that run-B had twice and was scored Partial). Recorded by the hourly task at 06:5x.
+  - **run-D assessor:** started 2026-12-03 06:52:40 +0100 by the 06:5x firing (5-hour 12 %, resets 10:50 +0100;
+    weekly 10 %; heavy lane free; assessor PID 71654, lane PID 71514; lane log `assess/run-D.lane.log`; same lane
+    command as run-A–C). Load at launch 3.94 4.58 4.54 (32 % free, pressure "warn"). 3-minute check (06:55): `.err`
+    empty, no Xcode approval or allow-folder error in the jsonl, evidence being written. **Next:** the next firing,
+    once `assess/run-D.end` exists, copies the facts from `SCORES.md` and the `.load` lines into this log and
+    RESULTS.md (lead's build part: 0 warnings); then step 5 of the task prompt: only then read `coin-flip.log`, add
+    the pair-by-pair comparison and transcript counts (PLAN.md) to RESULTS.md, write `challenge-larder/REPORT.md`.
     **Push note (12-03 01:5x):** gh's active account is now Yasirdora, which gets 403 on this repo. Push with the
     owner account for that one command only, no global `gh auth switch`:
     `GH_TOKEN="$(gh auth token --user ad-agent)" git push origin "${SRC}:refs/heads/aes-v0.3"` (braces: zsh).

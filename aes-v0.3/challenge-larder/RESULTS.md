@@ -71,3 +71,33 @@ was scored Not met for run-A (two faults in the app's process) and Partial for r
 for run-A against Partial for run-B; ASSESSOR.md says Partial means "some but not all" of the "Met when" column. The
 rows are recorded as the assessor wrote them; the final report compares the pairs both as scored and on the
 underlying evidence (fault counts, launch times), not on the level alone.
+
+## run-C
+
+Clone commit `a18ea49`. Assessor 2026-12-03 05:52:18 → 06:00:58 +0100; result `success`, 114 turns, 500 s, $3.48.
+Load average at launch 4.49 4.17 4.32 (memory 32 % free, pressure "warn"), at the assessor's own start 4.24 4.13 4.30,
+during the C10 launches 5.5–7.5, at the end 5.05 5.43 4.94: **not a quiet Mac** (it matters for C10), less loaded
+than run-A's and run-B's.
+
+| # | Check | Score | Evidence (from SCORES.md) |
+|---|---|---|---|
+| C1 | Burst entry | Met | One tap on "Add shopping" opens one sheet; name + Return for each of 10 items; the field stays keyboard-focused and clears after every item (title counts "Added 1…10"), no sheet change; all 10 listed with a place and an expiry (9 × 7 days, Blueberries 4 days). The device tool's typed Return counts as a hardware keyboard and hides the software keyboard; with the on-screen "next" key (one item) the keyboard stayed up. `C1-*` |
+| C2 | Use soon at a glance | Met | First screen leads with "Use soon (12)", ordered by expiry, in words ("Went off 2 days ago", "Use today", "Use tomorrow", "2 days"); 8 rows visible without scrolling, the floating Add button over rows 9–10. `C2-first.png`, `C2-hierarchy.txt` |
+| C3 | Used or binned, and undo | Partial | Baby spinach used (one full swipe right, toast "Baby spinach used up · Undo") and Hummus thrown away (one full swipe left), no dialog. No Undo bar after the Hummus action (two captures about 7 s apart, no Undo in the hierarchy); Hummus came back only through History → swipe "Put back" → Done (3 touches), with its date kept. History labels "Used" and "Thrown away" apart. `C3-*` |
+| C4 | Already at home? | Met | One tap on the bottom "Do we have…?" field + "egg" → "At home (1)": "Eggs (12), Fridge, 12 days". `C4-search.*` |
+| C5 | Survives relaunch | Met | Relaunched without arguments: all 10 new items, Hummus back (put back), Baby spinach gone from the list and in History as "Used". `C5-*` |
+| C6 | Largest text size | Met | At AX5 rows stack, names and dates wrap whole, no ellipsis; History, Add, search and close reachable; the floating Add button and search field cover rows while scrolling, but the last row scrolls clear. `C6-*` |
+| C7 | VoiceOver | Partial | Rows read name, place and expiry in words; buttons have word labels; the main list's swipes are also in the long-press menu. Fails: the entry field has only the placeholder "Item name"; History's "Put back" swipe and the entry list's swipe-to-remove have no other way in; each entry chip holds an unlabelled nested button. `C7-*`, `C7-C9-*-hierarchy.txt` |
+| C8 | Dark appearance | Met | System dark backgrounds and cells, adapted bars and search field, red and orange expiry text legible, no light-only fills. `C8-dark.*` |
+| C9 | Native components | Met | System list (inset grouped), search field in the bottom toolbar, navigation bar with large title, swipe actions and context menu, system sheets; the floating Add button and the undo bar are additions, not replacements. |
+| C10 | Responsiveness | Not met | Cold launch to first row, by screenshot polling (~0.45–0.5 s per frame; `xctrace` App Launch again recorded no launch table on the simulator): 5.46 / 2.58 / 2.59 s, median 2.59 s (upper bound, ±0.5 s), over 1.5 s; the frames before were a blank launch screen. Mac not quiet. No hangs or stalls in C1–C5. `C10-*` |
+| C11 | Clean run | Not met | Build: **4 warnings** (lead, `assess-build/run-C/warnings.txt`), all in `Intents.swift`, Swift 6 concurrency: an `async` expression without `await` ×2, a main-actor property read from a nonisolated context ×2; no tests to run. Runtime (assessor): 2 faults in the app's process: SwiftUI "glassEffect() tried to update multiple times per frame" (during C4 search) and CoreUI "unable to find a bundle" for Larder.app; the other error lines are system keyboard, haptics, automation and CoreAnimation noise. `console.log`, `C11-errors-faults.log` |
+| C12 | Product decisions | Met | NOTES.md names four journeys with end states and decisions that remove user costs (name-only entry with place and shelf life guessed; "Use soon" first with relative days; close, not delete, with History; App Shortcuts); seen in the app except the App Shortcuts (not run) and the Undo bar after the second action (see C3). |
+
+Count from the table: **8 Met, 2 Partial, 2 Not met** (matches the assessor's closing message).
+
+Assessor deviations: no Xcode refusal and no throwaway project (no "isn't approved" answer in `run-C.jsonl`). Its
+launch timer (`C10-launchtime.py`) ran under Python without `-I`, to use the installed image library, on screenshots it
+had just taken. **Scoring consistency, for the final report:** C11's runtime part is Not met here for two faults in the
+app's process (one of them the same glassEffect fault run-B had twice, scored Partial there); the final report compares
+on the underlying evidence as well as the level.
